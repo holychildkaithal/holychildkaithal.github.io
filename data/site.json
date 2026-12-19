@@ -1,0 +1,63 @@
+{
+  "school": {
+    "name": "Holy Child Public School",
+    "city": "Kaithal",
+    "tagline": "Nurturing Young Minds, Building Bright Futures",
+    "logo": "images/logo.svg",
+    "address": "Outside Dogran Gate, Opposite Ballu Peer, Kaithal - 136027 (Haryana)",
+    "phone": "+91-9416364789",
+    "whatsapp": "919416364789",
+    "email": "holychildschoolkaithal@gmail.com",
+    "principal": "Mr. Ashok Kumar Arora",
+    "timings": "Mon – Sat: 8:00 AM – 2:00 PM",
+    "officeTimings": "Office: 8:00 AM – 3:00 PM",
+    "established": "",
+    "affiliation": "",
+    "mapQuery": "Holy Child Public School, Dogran Gate, Kaithal, Haryana 136027",
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "disclosureLink": ""
+  },
+  "payment": {
+    "show": true,
+    "upiId": "",
+    "payeeName": "Holy Child Public School",
+    "qrImage": "",
+    "note": "Pay fees from any UPI app: Google Pay, PhonePe, Paytm or BHIM. The money goes directly to the school's account, and there are no extra charges."
+  },
+  "enquiryForm": {
+    "googleFormUrl": ""
+  },
+  "announcement": {
+    "show": true,
+    "text": "Admissions open for the new session. Visit the school office or call +91-9416364789."
+  },
+  "hero": {
+    "badge": "Admissions Open",
+    "title": "Where Every Child Learns, Grows & Shines",
+    "subtitle": "A caring school in the heart of Kaithal, focused on strong academics, good values and the all-round growth of every child.",
+    "image": ""
+  },
+  "about": {
+    "heading": "About Our School",
+    "text": "Holy Child Public School, Kaithal, is dedicated to giving every child a safe, happy and inspiring place to learn. We believe education is about more than marks: it is about building confidence, curiosity, discipline and good character.\n\nOur teachers give personal attention to each student and work closely with parents, so that every child can discover their strengths and reach their full potential.",
+    "image": "",
+    "vision": "To nurture confident, responsible and caring individuals who are ready to face the world with knowledge and good values.",
+    "mission": "To provide quality education in a safe and joyful environment, encourage curiosity and creativity, and instil discipline, respect and a love for learning."
+  },
+  "principal": {
+    "heading": "Principal's Message",
+    "photo": "",
+    "message": "Dear Parents and Students,\n\nIt gives me great joy to welcome you to Holy Child Public School. Our aim is to provide an environment where children feel safe, valued and inspired to learn. We focus not only on academic excellence but also on discipline, good manners and moral values.\n\nWe believe every child is unique and has the potential to shine. Together with our dedicated teachers and supportive parents, we will help each child grow into a confident and responsible citizen.\n\nWith best wishes,"
+  },
+  "stats": [],
+  "highlights": [
+    { "icon": "teacher", "title": "Caring Teachers", "text": "Dedicated teachers who give personal attention to every child." },
+    { "icon": "book", "title": "Strong Academics", "text": "A well-planned curriculum with regular assessments and feedback." },
+    { "icon": "shield", "title": "Safe Campus", "text": "A secure, disciplined and child-friendly environment." },
+    { "icon": "heart", "title": "Values & Discipline", "text": "Focus on good manners, respect and moral education." },
+    { "icon": "sports", "title": "Sports & Activities", "text": "Games, cultural programmes and celebrations through the year." },
+    { "icon": "users", "title": "Parent Partnership", "text": "Regular parent-teacher meetings and open communication." }
+  ]
+}

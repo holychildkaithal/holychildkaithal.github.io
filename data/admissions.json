@@ -1,0 +1,24 @@
+{
+  "intro": "We welcome new students every session. Parents can visit the school office for a campus tour and to collect the admission form.",
+  "steps": [
+    { "title": "Enquiry", "text": "Call us, send a WhatsApp message or visit the school office." },
+    { "title": "Admission Form", "text": "Collect and fill in the admission form from the school office." },
+    { "title": "Interaction", "text": "A short, friendly interaction with the child and parents." },
+    { "title": "Confirmation", "text": "Submit documents and fees to confirm the admission." }
+  ],
+  "documents": [
+    "Birth certificate of the child",
+    "Aadhaar card of the child and parents",
+    "4 recent passport-size photographs",
+    "Transfer certificate (TC) from the previous school, if any",
+    "Report card of the previous class, if any",
+    "Address proof"
+  ],
+  "feesNote": "For the latest fee structure, please contact the school office.",
+  "fees": [
+    { "class": "Nursery – UKG", "admission": "Contact office", "monthly": "Contact office" },
+    { "class": "Classes I – V", "admission": "Contact office", "monthly": "Contact office" },
+    { "class": "Classes VI – VIII", "admission": "Contact office", "monthly": "Contact office" },
+    { "class": "Classes IX – X", "admission": "Contact office", "monthly": "Contact office" }
+  ]
+}

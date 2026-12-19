@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "Admissions Open for New Session",
+      "date": "2026-12-19",
+      "category": "Admission",
+      "text": "Admissions are open for Nursery to Class X. Parents may visit the school office between 8:00 AM and 2:00 PM.",
+      "link": "",
+      "important": true
+    },
+    {
+      "title": "Our New Website is Live",
+      "date": "2026-12-19",
+      "category": "News",
+      "text": "Welcome to the new website of Holy Child Public School. Notices, events and photos will be shared here.",
+      "link": "",
+      "important": false
+    }
+  ]
+}

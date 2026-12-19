@@ -1,0 +1,210 @@
+# Admin panel settings (Sveltia CMS)
+# ONE-TIME SETUP: "repo" must be  <GitHub username>/<repository name>.
+# Recommended: account "holychildkaithal" + repository "holychildkaithal.github.io"
+# (gives the address https://holychildkaithal.github.io). Change it if you use other names.
+backend:
+  name: github
+  repo: holychildkaithal/holychildkaithal.github.io
+  branch: main
+  commit_messages:
+    update: "Update {{collection}}: {{slug}}"
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+# Shrinks big phone photos automatically when they are uploaded, so the site stays fast.
+media_libraries:
+  default:
+    config:
+      max_file_size: 10000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+
+collections:
+  - name: content
+    label: Website Content
+    icon: edit
+    files:
+      # ---------------- School info & home page ----------------
+      - name: site
+        label: "School Info & Home Page"
+        file: data/site.json
+        fields:
+          - name: school
+            label: School Details
+            widget: object
+            fields:
+              - { name: name, label: School Name, widget: string }
+              - { name: city, label: City, widget: string }
+              - { name: tagline, label: Tagline / Motto, widget: string }
+              - { name: logo, label: Logo, widget: image, required: false, hint: "Square image (PNG or SVG) works best." }
+              - { name: address, label: Full Address, widget: text }
+              - { name: phone, label: Phone Number, widget: string }
+              - { name: whatsapp, label: WhatsApp Number, widget: string, hint: "Country code + number, no + or spaces. Example: 919416364789" }
+              - { name: email, label: Email, widget: string }
+              - { name: principal, label: Principal's Name, widget: string }
+              - { name: timings, label: School Timings, widget: string }
+              - { name: officeTimings, label: Office Timings, widget: string, required: false }
+              - { name: established, label: Year Established, widget: string, required: false, hint: "Leave empty to hide." }
+              - { name: affiliation, label: Board / Affiliation, widget: string, required: false, hint: "E.g. 'Affiliated to HBSE' or 'CBSE Affiliation No. ...'. Leave empty to hide." }
+              - { name: mapQuery, label: Google Maps Search Text, widget: string, hint: "What to search on Google Maps to find the school." }
+              - { name: facebook, label: Facebook Page Link, widget: string, required: false }
+              - { name: instagram, label: Instagram Link, widget: string, required: false }
+              - { name: youtube, label: YouTube Channel Link, widget: string, required: false }
+              - { name: disclosureLink, label: Mandatory Disclosure (PDF), widget: file, required: false, hint: "Upload the disclosure PDF if your board requires one." }
+          - name: payment
+            label: Online Fee Payment (UPI)
+            widget: object
+            hint: "The payment section appears on the website only after a UPI ID is entered."
+            fields:
+              - { name: show, label: Show fee payment section, widget: boolean, default: true }
+              - { name: upiId, label: School's UPI ID, widget: string, required: false, hint: "Example: holychild@sbi. Use the school's own account. A business/merchant UPI ID works best." }
+              - { name: payeeName, label: Name shown in UPI apps, widget: string, required: false, hint: "Should match the bank account name." }
+              - { name: qrImage, label: School's UPI QR image (optional), widget: image, required: false, hint: "Optional backup. If uploaded, it is shown until a parent enters an amount." }
+              - { name: note, label: Note for parents, widget: text, required: false }
+          - name: enquiryForm
+            label: Google Form for Enquiries
+            widget: object
+            fields:
+              - { name: googleFormUrl, label: Google Form link, widget: string, required: false, hint: "Paste the form's link (Send → link icon). Leave empty to use only WhatsApp/email." }
+          - name: announcement
+            label: Scrolling Announcement (top of page)
+            widget: object
+            fields:
+              - { name: show, label: Show announcement, widget: boolean, default: true }
+              - { name: text, label: Announcement Text, widget: string, required: false }
+          - name: hero
+            label: Main Banner
+            widget: object
+            fields:
+              - { name: badge, label: Small Badge Text, widget: string, required: false, hint: "E.g. 'Admissions Open'. Leave empty to hide." }
+              - { name: title, label: Big Heading, widget: string }
+              - { name: subtitle, label: Sub-heading, widget: text }
+              - { name: image, label: Banner Background Photo, widget: image, required: false, hint: "Wide photo of the school building or students." }
+          - name: about
+            label: About Section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: About Text, widget: text, hint: "Leave an empty line between paragraphs." }
+              - { name: image, label: Photo, widget: image, required: false }
+              - { name: vision, label: Our Vision, widget: text }
+              - { name: mission, label: Our Mission, widget: text }
+          - name: principal
+            label: Principal's Message
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: photo, label: Principal's Photo, widget: image, required: false }
+              - { name: message, label: Message, widget: text, hint: "Leave an empty line between paragraphs." }
+          - name: stats
+            label: Numbers Strip (optional)
+            widget: list
+            required: false
+            hint: "E.g. '500+' Students, '25' Teachers, '20+' Years. Leave empty to hide the strip."
+            fields:
+              - { name: number, label: Number, widget: string }
+              - { name: label, label: Label, widget: string }
+          - name: highlights
+            label: Why Choose Us
+            widget: list
+            fields:
+              - name: icon
+                label: Icon
+                widget: select
+                options: [teacher, book, shield, heart, sports, users, computer, bus, library, music, flask, award, star, leaf, palette, calendar]
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Short Description, widget: text }
+
+      # ---------------- Academics ----------------
+      - name: academics
+        label: Academics
+        file: data/academics.json
+        fields:
+          - { name: intro, label: Intro Text, widget: text }
+          - name: levels
+            label: School Levels
+            widget: list
+            fields:
+              - { name: name, label: Level Name, widget: string }
+              - { name: classes, label: Classes, widget: string }
+              - { name: text, label: Description, widget: text }
+              - { name: color, label: Colour, widget: select, options: [pink, orange, green, blue, purple, amber] }
+          - { name: subjects, label: Subjects, widget: list, field: { name: subject, label: Subject, widget: string } }
+
+      # ---------------- Admissions & fees ----------------
+      - name: admissions
+        label: Admissions & Fees
+        file: data/admissions.json
+        fields:
+          - { name: intro, label: Intro Text, widget: text }
+          - name: steps
+            label: Admission Steps
+            widget: list
+            fields:
+              - { name: title, label: Step Title, widget: string }
+              - { name: text, label: Description, widget: text }
+          - { name: documents, label: Documents Required, widget: list, field: { name: doc, label: Document, widget: string } }
+          - name: fees
+            label: Fee Structure
+            widget: list
+            fields:
+              - { name: class, label: Class, widget: string }
+              - { name: admission, label: Admission Fee, widget: string, hint: "E.g. ₹2,000" }
+              - { name: monthly, label: Monthly Fee, widget: string, hint: "E.g. ₹800" }
+          - { name: feesNote, label: Note Below Fee Table, widget: string, required: false }
+
+      # ---------------- Notices ----------------
+      - name: notices
+        label: Notices & News
+        file: data/notices.json
+        fields:
+          - name: items
+            label: Notices
+            widget: list
+            summary: "{{fields.date}} – {{fields.title}}"
+            add_to_top: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: date, label: Date, widget: datetime, time_format: false }
+              - name: category
+                label: Category
+                widget: select
+                options: [Admission, Exam, Holiday, Event, News, Result]
+              - { name: text, label: Details, widget: text, required: false }
+              - { name: link, label: Attachment (PDF or image), widget: file, required: false, hint: "Optional, e.g. a circular or date sheet." }
+              - { name: important, label: Mark as Important, widget: boolean, default: false }
+
+      # ---------------- Gallery ----------------
+      - name: gallery
+        label: Photo Gallery
+        file: data/gallery.json
+        fields:
+          - name: items
+            label: Photos
+            widget: list
+            summary: "{{fields.caption}}"
+            add_to_top: true
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: caption, label: Caption, widget: string, required: false }
+
+      # ---------------- Staff ----------------
+      - name: faculty
+        label: Staff / Faculty
+        file: data/faculty.json
+        fields:
+          - { name: intro, label: Intro Text, widget: string, required: false }
+          - name: items
+            label: Staff Members
+            widget: list
+            summary: "{{fields.name}} – {{fields.role}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role / Subject, widget: string }
+              - { name: qualification, label: Qualification, widget: string, required: false }
+              - { name: photo, label: Photo, widget: image, required: false }

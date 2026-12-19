@@ -1,0 +1,10 @@
+{
+  "intro": "We follow a child-centred approach to learning, combining classroom teaching with activities, projects and regular practice.",
+  "levels": [
+    { "name": "Pre-Primary", "classes": "Nursery, LKG & UKG", "text": "Learning through play, stories, rhymes, colours and activities that build early language and number skills.", "color": "pink" },
+    { "name": "Primary", "classes": "Classes I – V", "text": "Strong foundation in English, Hindi, Mathematics, EVS and computers, with focus on reading and writing.", "color": "orange" },
+    { "name": "Middle", "classes": "Classes VI – VIII", "text": "Deeper understanding of Science, Mathematics, Social Science and languages, with projects and practicals.", "color": "green" },
+    { "name": "Secondary", "classes": "Classes IX – X", "text": "Focused preparation for board examinations with regular tests, revision and guidance.", "color": "blue" }
+  ],
+  "subjects": ["English", "Hindi", "Mathematics", "Science", "Social Science", "EVS", "Computer", "General Knowledge", "Drawing & Art", "Moral Education", "Physical Education"]
+}
