@@ -74,12 +74,13 @@ The admin panel signs in with a GitHub **token** (a special password just for th
 
 | In admin panel | What it changes |
 |---|---|
-| **School Info & Home Page** | Name, phone, email, address, timings, logo, banner text and photo, scrolling announcement, About, Vision/Mission, Principal's message and photo, "Why Choose Us" cards, numbers strip, social links |
+| **School Info & Home Page** | **"Admissions Open" badge on/off**, name, phone, email, address, timings, logo, banner text and photo, scrolling announcement, About, Vision/Mission, Principal's message and photo, "Why Choose Us" cards, numbers strip, social links |
 | **Academics** | School levels (Pre-Primary, Primary…), subjects |
 | **Admissions & Fees** | Admission steps, documents list, **fee table** |
-| **Notices & News** | Add, edit or remove notices. Attach PDFs (date sheets, circulars). Notices from the last 15 days show a red **NEW** badge |
+| **Notices & News** | **Add** a notice with *Add Notice*, **edit** one by clicking it, **delete** one with its trash/⋮ button, then **Save**. Attach PDFs (date sheets, circulars). Notices from the last 15 days show a red **NEW** badge |
 | **Photo Gallery** | Upload photos with captions (big phone photos are shrunk automatically) |
 | **Staff / Faculty** | Teachers' names, roles, qualifications, photos |
+| **Extra Sections** | Add new sections whenever needed, such as *Science Exhibition*, *Sports Day*, *Annual Function* or *Results*. Each one has a title, text, photos, an optional button or PDF, a position on the page, a background colour and an option to add it to the top menu. Turn off **Show on website** to hide one without deleting it |
 
 ### How to make a change
 1. Click a section, edit the text or upload a photo.
@@ -171,7 +172,6 @@ admin/              The admin panel
 
 ## Before sharing the website: please check these
 Some details were written as samples. Please confirm or correct them in the admin panel:
-- [ ] Classes offered (currently "Nursery to Class X")
 - [ ] School and office timings (currently 8:00 AM – 2:00 PM / 3:00 PM)
 - [ ] Board / affiliation and year established (currently hidden)
 - [ ] Fee table (currently says "Contact office")

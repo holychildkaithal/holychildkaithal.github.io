@@ -47,6 +47,7 @@ collections:
               - { name: whatsapp, label: WhatsApp Number, widget: string, hint: "Country code + number, no + or spaces. Example: 919416364789" }
               - { name: email, label: Email, widget: string }
               - { name: principal, label: Principal's Name, widget: string }
+              - { name: principalTitle, label: Principal's Designation, widget: string, required: false, hint: "Shown under the name, e.g. 'Founder, Manager & Principal'" }
               - { name: timings, label: School Timings, widget: string }
               - { name: officeTimings, label: Office Timings, widget: string, required: false }
               - { name: established, label: Year Established, widget: string, required: false, hint: "Leave empty to hide." }
@@ -81,7 +82,8 @@ collections:
             label: Main Banner
             widget: object
             fields:
-              - { name: badge, label: Small Badge Text, widget: string, required: false, hint: "E.g. 'Admissions Open'. Leave empty to hide." }
+              - { name: showBadge, label: "Show 'Admissions Open' badge", widget: boolean, default: true, hint: "Turn off when admissions are closed." }
+              - { name: badge, label: Badge Text, widget: string, required: false, hint: "E.g. 'Admissions Open' or 'Admissions Open 2027-28'" }
               - { name: title, label: Big Heading, widget: string }
               - { name: subtitle, label: Sub-heading, widget: text }
               - { name: image, label: Banner Background Photo, widget: image, required: false, hint: "Wide photo of the school building or students." }
@@ -135,6 +137,7 @@ collections:
               - { name: text, label: Description, widget: text }
               - { name: color, label: Colour, widget: select, options: [pink, orange, green, blue, purple, amber] }
           - { name: subjects, label: Subjects, widget: list, field: { name: subject, label: Subject, widget: string } }
+          - { name: classes, label: "Classes (used in enquiry & fee forms)", widget: list, field: { name: class, label: Class, widget: string }, hint: "Add or remove classes here if the school grows." }
 
       # ---------------- Admissions & fees ----------------
       - name: admissions
@@ -162,10 +165,15 @@ collections:
       - name: notices
         label: Notices & News
         file: data/notices.json
+        description: "Add a new notice with 'Add', edit one by clicking it, or delete it with its ⋮ / trash button. Remember to Save."
         fields:
           - name: items
             label: Notices
+            label_singular: Notice
             widget: list
+            allow_add: true
+            allow_remove: true
+            allow_reorder: true
             summary: "{{fields.date}} – {{fields.title}}"
             add_to_top: true
             fields:
@@ -208,3 +216,59 @@ collections:
               - { name: role, label: Role / Subject, widget: string }
               - { name: qualification, label: Qualification, widget: string, required: false }
               - { name: photo, label: Photo, widget: image, required: false }
+
+  # ---------------- Extra sections (Science Exhibition, Sports Day, Results…) ----------------
+  - name: extra
+    label: Extra Sections
+    icon: add_box
+    files:
+      - name: sections
+        label: "Extra Sections (Science Exhibition, Sports Day, Results…)"
+        file: data/sections.json
+        description: "Add a new section to the website whenever needed. Use 'Show on website' to hide a section without deleting it."
+        fields:
+          - name: items
+            label: Sections
+            label_singular: Section
+            widget: list
+            allow_add: true
+            allow_remove: true
+            allow_reorder: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: show, label: Show on website, widget: boolean, default: true }
+              - { name: title, label: Section Title, widget: string, hint: "E.g. Science Exhibition 2027" }
+              - { name: eyebrow, label: Small Label Above Title, widget: string, required: false, hint: "E.g. Events, Achievements" }
+              - { name: text, label: Text, widget: text, required: false, hint: "Leave an empty line between paragraphs." }
+              - { name: image, label: Main Photo, widget: image, required: false }
+              - { name: imageSide, label: Main Photo Side, widget: select, default: left, options: [{ label: Left, value: left }, { label: Right, value: right }] }
+              - name: photos
+                label: More Photos
+                label_singular: Photo
+                widget: list
+                required: false
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: caption, label: Caption, widget: string, required: false }
+              - { name: buttonText, label: Button Text, widget: string, required: false, hint: "Optional, e.g. 'Download Result'" }
+              - { name: buttonLink, label: Button Link or File, widget: file, required: false }
+              - name: position
+                label: Where on the page
+                widget: select
+                default: after-notices
+                options:
+                  - { label: After About, value: after-about }
+                  - { label: After Academics, value: after-academics }
+                  - { label: After Notices, value: after-notices }
+                  - { label: Before Contact, value: before-contact }
+              - name: background
+                label: Background
+                widget: select
+                default: white
+                options:
+                  - { label: White, value: white }
+                  - { label: Light Cream, value: tint }
+                  - { label: Dark Blue, value: dark }
+                  - { label: Colourful, value: colourful }
+              - { name: showInMenu, label: Add to top menu, widget: boolean, default: false }
+              - { name: menuLabel, label: Menu Label (short), widget: string, required: false, hint: "Defaults to the section title." }

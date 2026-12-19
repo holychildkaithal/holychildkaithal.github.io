@@ -71,7 +71,7 @@
         <a href="#pay" id="nav-pay" hidden>Pay Fees</a>
         <a href="#notices">Notices</a>
         <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" id="nav-contact">Contact</a>
         <a href="#enquiry" class="btn btn--accent btn--sm nav__cta">Enquire Now</a>
       </nav>
     </div>
@@ -134,6 +134,8 @@
       </div>
     </section>
 
+    <div id="extra-after-about"></div>
+
     <!-- Principal -->
     <section class="section section--tint" id="principal">
       <div class="container principal reveal">
@@ -142,7 +144,7 @@
           <span class="eyebrow">From the Principal's Desk</span>
           <h2 data-bind="principal.heading">Principal's Message</h2>
           <div class="principal__quote prose" id="principal-message"></div>
-          <p class="principal__sign"><strong data-bind="school.principal">Mr. Ashok Kumar Arora</strong><br><span>Principal, <span data-bind="school.name">Holy Child Public School</span></span></p>
+          <p class="principal__sign"><strong data-bind="school.principal">Mr. Ashok Kumar Arora</strong><br><span><span data-bind="school.principalTitle">Principal</span>, <span data-bind="school.name">Holy Child Public School</span></span></p>
         </div>
       </div>
     </section>
@@ -173,6 +175,8 @@
         </div>
       </div>
     </section>
+
+    <div id="extra-after-academics"></div>
 
     <!-- Admissions -->
     <section class="section" id="admissions">
@@ -276,11 +280,8 @@
           <div class="form__row">
             <label>Child's Name<input name="child"></label>
             <label>Admission For Class
-              <select name="klass">
+              <select name="klass" id="enq-class">
                 <option value="">Select class</option>
-                <option>Nursery</option><option>LKG</option><option>UKG</option>
-                <option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option>
-                <option>Class VI</option><option>Class VII</option><option>Class VIII</option><option>Class IX</option><option>Class X</option>
               </select>
             </label>
           </div>
@@ -306,6 +307,8 @@
       </div>
     </section>
 
+    <div id="extra-after-notices"></div>
+
     <!-- Gallery -->
     <section class="section section--tint" id="gallery">
       <div class="container">
@@ -328,6 +331,8 @@
         <div class="faculty" id="faculty-grid"></div>
       </div>
     </section>
+
+    <div id="extra-before-contact"></div>
 
     <!-- Contact -->
     <section class="section section--dark" id="contact">

@@ -1,6 +1,11 @@
 {
   "intro": "Our experienced and caring staff are the heart of our school.",
   "items": [
-    { "name": "Mr. Ashok Kumar Arora", "role": "Principal", "qualification": "", "photo": "" }
+    {
+      "name": "Mr. Ashok Kumar Arora",
+      "role": "Founder, Manager & Principal",
+      "qualification": "",
+      "photo": ""
+    }
   ]
 }

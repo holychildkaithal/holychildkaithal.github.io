@@ -118,7 +118,7 @@
     }
 
     // hero
-    if (!site.hero.badge) $("#hero-badge").hidden = true;
+    if (!site.hero.badge || site.hero.showBadge === false) $("#hero-badge").hidden = true;
     if (site.hero.image) {
       var bg = $("#hero-bg");
       bg.style.backgroundImage = "url('" + img(site.hero.image).replace(/'/g, "%27") + "')";
@@ -173,6 +173,12 @@
         return '<span class="chip c-' + COLORS[i % COLORS.length] + '">' + esc(sub) + "</span>";
       }).join("");
     } else { $("#subjects-wrap").hidden = true; }
+
+    // class list used by the enquiry and fee forms
+    var classes = (ac.classes && ac.classes.length) ? ac.classes :
+      ["Nursery", "LKG", "UKG", "Class I", "Class II", "Class III", "Class IV", "Class V", "Class VI", "Class VII", "Class VIII"];
+    $("#enq-class").innerHTML = '<option value="">Select class</option>' +
+      classes.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("");
 
     // admissions
     var ad = d.admissions;
@@ -250,10 +256,47 @@
       $("#disclosure-li").hidden = false;
     }
 
+    renderSections(d.sections);
     setupEnquiry(s, wa);
     setupGoogleForm(site.enquiryForm);
     setupPayment(site.payment, s, wa);
     observeReveal();
+  }
+
+  /* ---------- Extra sections added from the admin panel ---------- */
+  function slugify(t, used) {
+    var base = "sec-" + (String(t || "section").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section");
+    var id = base, n = 2;
+    while (used[id] || document.getElementById(id)) id = base + "-" + n++;
+    used[id] = true;
+    return id;
+  }
+  function renderSections(data) {
+    var items = ((data && data.items) || []).filter(function (x) { return x && x.show !== false && x.title; });
+    var slots = ["after-about", "after-academics", "after-notices", "before-contact"];
+    var used = {}, menu = [];
+    items.forEach(function (x, i) {
+      var pos = slots.indexOf(x.position) > -1 ? x.position : "after-notices";
+      var bg = { white: "", tint: " section--tint", dark: " section--dark", colourful: " section--pay" }[x.background || "white"] || "";
+      var light = bg === " section--dark" || bg === " section--pay";
+      var id = slugify(x.title, used);
+      var photos = (x.photos || []).filter(function (p) { return p && p.image; });
+      var media = x.image ? '<div class="custom__media reveal"><div class="photo-frame"><img src="' + esc(img(x.image)) + '" alt="' + esc(x.title) + '" loading="lazy"></div></div>' : "";
+      var btn = x.buttonText && x.buttonLink
+        ? '<a class="btn btn--accent" href="' + esc(img(x.buttonLink)) + '"' + (/^https?:/.test(x.buttonLink) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(x.buttonText) + "</a>" : "";
+      var html = '<section class="section custom' + bg + '" id="' + id + '"><div class="container">' +
+        '<div class="custom__grid' + (media ? " has-media" : "") + (x.imageSide === "right" ? " media-right" : "") + '">' + media +
+        '<div class="custom__body reveal">' + (x.eyebrow ? '<span class="eyebrow' + (light ? " eyebrow--light" : "") + '">' + esc(x.eyebrow) + "</span>" : "") +
+        "<h2>" + esc(x.title) + '</h2><div class="prose">' + paras(x.text) + "</div>" + btn + "</div></div>" +
+        (photos.length ? '<div class="gallery custom__photos">' + photos.map(function (p) {
+          return '<a class="gallery__item reveal" href="' + esc(img(p.image)) + '" target="_blank" rel="noopener"><img src="' + esc(img(p.image)) + '" alt="' + esc(p.caption || x.title) + '" loading="lazy">' +
+            (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</a>";
+        }).join("") + "</div>" : "") +
+        "</div></section>";
+      $("#extra-" + pos).insertAdjacentHTML("beforeend", html);
+      if (x.showInMenu) menu.push('<a href="#' + id + '">' + esc(x.menuLabel || x.title) + "</a>");
+    });
+    if (menu.length) $("#nav-contact").insertAdjacentHTML("beforebegin", menu.join(""));
   }
 
   /* ---------- Google Form enquiry (optional) ---------- */
@@ -469,9 +512,9 @@
 
   /* ---------- Start ---------- */
   setupUI();
-  Promise.all(["site", "academics", "admissions", "notices", "gallery", "faculty"].map(loadJSON))
+  Promise.all(["site", "academics", "admissions", "notices", "gallery", "faculty", "sections"].map(loadJSON))
     .then(function (r) {
-      render({ site: r[0], academics: r[1], admissions: r[2], notices: r[3], gallery: r[4], faculty: r[5] });
+      render({ site: r[0], academics: r[1], admissions: r[2], notices: r[3], gallery: r[4], faculty: r[5], sections: r[6] });
     })
     .catch(function (e) {
       console.error(e);

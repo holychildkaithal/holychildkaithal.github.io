@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "show": false,
+      "title": "Science Exhibition",
+      "eyebrow": "Events",
+      "text": "Our students showcased their creativity and scientific thinking with working models and projects at the annual Science Exhibition.\n\n(This is an example section. Turn on \"Show on website\" in the admin panel after adding real details and photos.)",
+      "image": "",
+      "imageSide": "left",
+      "photos": [],
+      "buttonText": "",
+      "buttonLink": "",
+      "position": "after-notices",
+      "background": "colourful",
+      "showInMenu": false
+    }
+  ]
+}
