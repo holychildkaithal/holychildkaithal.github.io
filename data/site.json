@@ -3,7 +3,7 @@
     "name": "Holy Child Public School",
     "city": "Kaithal",
     "tagline": "Nurturing Young Minds, Building Bright Futures",
-    "logo": "images/logo.svg",
+    "logo": "/images/uploads/holychildlogo.webp",
     "address": "Outside Dogran Gate, Opposite Ballu Peer, Kaithal - 136027 (Haryana)",
     "phone": "+91-9416364789",
     "whatsapp": "919416364789",
@@ -28,7 +28,7 @@
     "note": "Pay fees from any UPI app: Google Pay, PhonePe, Paytm or BHIM. The money goes directly to the school's account, and there are no extra charges."
   },
   "enquiryForm": {
-    "googleFormUrl": ""
+    "googleFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd-mi-lHTMFBk9lxwnMe76eObub45_psGRYpGJEI_0Vi9ir-g/viewform?usp=sharing&ouid=102006940927939094864"
   },
   "announcement": {
     "show": true,
@@ -39,7 +39,7 @@
     "badge": "Admissions Open",
     "title": "Where Every Child Learns, Grows & Shines",
     "subtitle": "A caring school in the heart of Kaithal, focused on strong academics, good values and the all-round growth of every child.",
-    "image": ""
+    "image": "/images/uploads/ic_about.webp"
   },
   "about": {
     "heading": "About Our School",
@@ -50,7 +50,7 @@
   },
   "principal": {
     "heading": "Principal's Message",
-    "photo": "",
+    "photo": "/images/uploads/ic_principal.webp",
     "message": "Dear Parents and Students,\n\nIt gives me great joy to welcome you to Holy Child Public School. Since we started the school in 1991, our purpose has remained the same. Our aim is to provide an environment where children feel safe, valued and inspired to learn. We focus not only on academic excellence but also on discipline, good manners and moral values.\n\nWe believe every child is unique and has the potential to shine. Together with our dedicated teachers and supportive parents, we will help each child grow into a confident and responsible citizen.\n\nWith best wishes,"
   },
   "stats": [],
