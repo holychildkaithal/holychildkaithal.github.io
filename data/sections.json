@@ -1,18 +1,36 @@
 {
   "items": [
     {
-      "show": false,
+      "show": true,
       "title": "Science Exhibition",
       "eyebrow": "Events",
       "text": "Our students showcased their creativity and scientific thinking with working models and projects at the annual Science Exhibition.\n\n(This is an example section. Turn on \"Show on website\" in the admin panel after adding real details and photos.)",
       "image": "",
       "imageSide": "left",
-      "photos": [],
+      "photos": [
+        {
+          "image": "/images/uploads/WhatsApp Image 2027-01-01 at 6.02.13 PM (3).webp",
+          "caption": ""
+        },
+        {
+          "image": "/images/uploads/WhatsApp Image 2027-01-01 at 6.02.13 PM (22).webp",
+          "caption": ""
+        },
+        {
+          "image": "/images/uploads/WhatsApp Image 2027-01-01 at 6.02.13 PM (26).webp",
+          "caption": ""
+        },
+        {
+          "image": "/images/uploads/WhatsApp Image 2027-01-01 at 6.02.13 PM (27).webp",
+          "caption": ""
+        }
+      ],
       "buttonText": "",
       "buttonLink": "",
       "position": "after-notices",
       "background": "colourful",
-      "showInMenu": false
+      "showInMenu": false,
+      "menuLabel": ""
     }
   ]
 }
